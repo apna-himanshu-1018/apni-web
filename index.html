@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rech Save</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#fff;--surf:#EEF3FC;--ink:#14181F;--mute:#566074;--brand:#0F4C5C;--onb:#fff;--acc:#F2A900;--line:#DCE1EA;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif}
+a{color:var(--brand)}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{background:var(--surf);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a,nav button{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;background:none;border:0;cursor:pointer}
+.btn{display:inline-block;background:var(--brand);color:var(--onb);border:0;border-radius:10px;padding:12px 20px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.alt{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:0 0 12px}h3{margin:0 0 4px;font-size:18px}
+section{padding:36px 0}
+.hero{display:grid;gap:28px;grid-template-columns:1fr;align-items:start}
+@media(min-width:820px){.hero{grid-template-columns:1.05fr 1fr}}
+.lead{color:var(--mute);max-width:46ch;margin:0 0 20px}
+.board{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto}
+.board table{width:100%;border-collapse:collapse;min-width:300px}
+.board th{text-align:left;color:var(--mute);font-weight:500;font-size:14px;padding:6px 8px;border-bottom:2px solid var(--acc)}
+.board td{padding:9px 8px;border-bottom:1px solid var(--line)}
+.board td:nth-child(n+2),.board th:nth-child(n+2){text-align:right}
+.note{color:var(--mute);font-size:14px;margin:10px 0 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.price{font-size:24px;font-weight:700;color:var(--brand)}.card .btn{margin-top:auto;text-align:center}
+.rv{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.rv article{background:var(--surf);border:1px solid var(--line);border-radius:28px;padding:20px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--acc);color:#14181F;display:grid;place-items:center;font-weight:700;flex:none}
+.stars{color:var(--acc);letter-spacing:2px}
+form{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:20px;max-width:520px;display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:500}
+input,select,textarea{padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-family:inherit;width:100%}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.chk input{width:20px;height:20px;margin-top:4px;flex:none}
+.err{color:#C0392B;font-size:15px}
+.app{display:grid;gap:18px;grid-template-columns:1fr;padding:22px 0}
+@media(min-width:820px){.app{grid-template-columns:230px 1fr}}
+.side{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:2px;align-self:start}
+.side button{text-align:left;background:none;border:0;padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:500}
+.side button[aria-current="true"]{background:var(--brand);color:var(--onb)}
+.side .gap{min-height:12px;border-top:1px solid var(--line);margin-top:8px}
+.boxes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:16px 0}
+.boxes div{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px}
+.boxes b{display:block;font-size:24px}.boxes span{color:var(--mute);font-size:14px}
+.pill{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:14px;font-weight:500;align-self:flex-start}
+.banner{background:var(--surf);border:2px solid var(--acc);border-radius:12px;padding:14px;margin-bottom:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:18px;z-index:10}
+.modal div{background:var(--surf);border-radius:16px;padding:24px;max-width:440px}
+.founder{display:grid;gap:22px;grid-template-columns:1fr;align-items:center;justify-items:start;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:22px}
+@media(min-width:700px){.founder{grid-template-columns:200px 1fr}}
+.founder img{width:180px;height:180px;border-radius:50%;object-fit:cover}
+.team{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:14px}
+.member{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.member .ph{width:120px;height:120px;border-radius:50%;margin:0 auto 12px;border:2px dashed var(--line);background:var(--bg)}
+.terms li{margin-bottom:8px}footer{padding:24px 0 36px;color:var(--mute);font-size:14px}
+
+:root{--brand:#0B2A5B;--acc:#F5B301}
+header{position:sticky;top:0;z-index:5;box-shadow:0 2px 14px rgba(11,42,91,.08)}
+nav a.cta{background:var(--acc);color:#14181F;font-weight:700;border-radius:99px;padding:8px 18px}
+nav a:hover{color:var(--brand)}
+h2{position:relative;padding-bottom:10px;margin-bottom:18px}
+h2::after{content:"";position:absolute;left:0;bottom:0;width:54px;height:4px;border-radius:4px;background:var(--acc)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0B2A5B,#1747A8 60%,#0B2A5B);background-size:200% 200%;animation:flow 12s ease infinite;color:#fff;border-radius:22px;padding:36px 28px;margin-top:22px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(245,179,1,.18);animation:float 9s ease-in-out infinite}
+.hero::before{width:220px;height:220px;right:-60px;top:-60px}.hero::after{width:140px;height:140px;left:35%;bottom:-50px;animation-delay:-4s}
+.hero>*{position:relative;z-index:1}.hero .lead{color:#D6E2FF}
+.hero .btn{background:var(--acc);color:#14181F}.hero .btn.alt{background:transparent;color:#fff;border:2px solid #fff}
+.board{color:var(--ink)}
+.card{transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(11,42,91,.16);border-color:var(--acc)}
+.btn{transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));counter-reset:s}
+.steps div{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px;counter-increment:s}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#14181F;font-weight:700;margin-bottom:8px}
+details{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}summary{cursor:pointer;font-weight:700}
+.rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.rev.in{opacity:1;transform:none}
+@keyframes flow{50%{background-position:100% 50%}}@keyframes float{50%{transform:translateY(22px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+footer{background:var(--brand);color:#D6E2FF;margin-top:30px;padding:28px 0}footer a{color:#fff;margin-right:14px}
+
+.mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--acc);font-weight:700;margin-right:8px;vertical-align:middle}
+.mark.big{width:64px;height:64px;font-size:28px;margin:0}
+#splash{position:fixed;inset:0;background:#fff;display:grid;place-items:center;z-index:50;transition:opacity .4s}#splash.off{opacity:0;pointer-events:none}
+.ring{position:relative;width:120px;height:120px;display:grid;place-items:center}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #E6EAF2;border-top-color:var(--acc);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sk{background:linear-gradient(90deg,#E6EAF2 25%,#F3F5FA 37%,#E6EAF2 63%);background-size:400% 100%;animation:shim 1.4s ease infinite;border-radius:14px}
+@keyframes shim{0%{background-position:100% 50%}100%{background-position:0 50%}}
+footer{visibility:hidden}body.ready footer{visibility:visible}
+.fg{display:grid;gap:22px;grid-template-columns:1fr}@media(min-width:760px){.fg{grid-template-columns:1.4fr 1fr}}
+.fl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.fl .btn{background:var(--acc);color:#14181F}.fc{margin-top:18px;font-size:14px;opacity:.85}
+#burger{display:none;background:none;border:2px solid var(--line);border-radius:10px;font-size:22px;line-height:1;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.btn{min-height:44px}.hero .btn{margin:6px 8px 6px 0}input,select{font-size:16px}
+@media(max-width:720px){#burger{display:block}nav{display:none;width:100%;flex-direction:column;gap:4px;padding-top:8px}nav.open{display:flex}nav a,nav button{padding:12px;font-size:17px;text-align:left}nav a.cta{text-align:center}.hero{padding:26px 18px}}
+@media(max-width:820px){.side{display:none}.dnav{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.dnav button{background:none;border:0;text-align:left;padding:12px;font-size:17px;border-radius:8px;cursor:pointer;color:var(--ink)}.dnav button[aria-current="true"]{background:var(--brand);color:var(--onb)}}
+@media(min-width:821px){.dnav{display:none}}
+
+.logo{height:38px;width:auto;margin-right:8px;vertical-align:middle}.logo.big{height:72px;margin:0}
+.pw{position:relative;max-width:760px;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin-bottom:14px}
+.pw iframe{position:absolute;inset:0;width:100%;height:100%}.pw::after{content:"";position:absolute;left:0;right:0;top:0;height:64px}
+.vi{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.logo{height:72px}.logo.big{height:auto;width:72px}.ring{width:116px;height:116px}
+.fbadge{display:inline-block;background:#fff;border-radius:12px;padding:8px 14px}.fbadge .logo{height:56px;margin:0}
+@media(max-width:720px){.logo{height:52px}}
+
+:root{--brand:#142A5E;--acc:#2A68B3;--silver:#9DAAC6;--line:#D7DEEC;--onb:#fff}
+body{background:#fff}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(560px 560px at 12% 12%,rgba(42,104,179,.14),transparent 70%),radial-gradient(640px 640px at 92% 70%,rgba(157,170,198,.24),transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-30px,24px,0)}}
+#sp{position:fixed;top:0;left:0;height:4px;width:0;z-index:60;background:linear-gradient(90deg,#142A5E,#2A68B3,#9DAAC6)}
+header{background:rgba(255,255,255,.78);backdrop-filter:blur(14px)}
+nav a.cta{background:linear-gradient(180deg,#4B8EDB,#2A68B3);color:#fff;box-shadow:0 3px 0 #11295B}
+.btn{display:inline-flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(180deg,#4B8EDB 0%,#2A68B3 52%,#1D4F93 100%);color:#fff;border:0;border-radius:14px;padding:13px 24px;font-weight:700;box-shadow:0 6px 0 #11295B,0 14px 24px rgba(20,42,94,.28),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,box-shadow .15s}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-70%}100%{left:130%}}
+.btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 #11295B,0 20px 30px rgba(20,42,94,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #11295B,0 4px 8px rgba(20,42,94,.3)}
+.btn.alt{background:linear-gradient(180deg,#fff,#EDF1FA);color:var(--brand);border:2px solid var(--silver);box-shadow:0 5px 0 #AEB9D2,0 12px 20px rgba(20,42,94,.12)}
+.btn.alt:hover{box-shadow:0 8px 0 #AEB9D2,0 18px 26px rgba(20,42,94,.16)}.btn.alt:active{box-shadow:0 1px 0 #AEB9D2}
+.btn:disabled{opacity:.5;filter:grayscale(.4)}
+.hero .btn{background:linear-gradient(180deg,#fff,#DCE5F8);color:var(--brand);box-shadow:0 6px 0 #7F8FB4,0 14px 24px rgba(0,0,0,.3)}
+.hero .btn.alt{background:rgba(255,255,255,.08);color:#fff;border:2px solid rgba(255,255,255,.7);box-shadow:0 5px 0 rgba(255,255,255,.25)}
+footer .fl .btn{background:linear-gradient(180deg,#fff,#E3E9F6);color:var(--brand);box-shadow:0 5px 0 #7F8FB4}
+.card,.member,.steps div,details,.founder,.board,form{background:linear-gradient(145deg,#F2F6FD,#E4EBFA);border:1px solid #C9D5EC;box-shadow:0 2px 10px rgba(20,42,94,.08);transform-style:preserve-3d}
+.card:hover{box-shadow:0 10px 24px rgba(20,42,94,.14);border-color:var(--acc);transform:translateY(-4px)}
+.price{background:linear-gradient(90deg,#142A5E,#2A68B3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{background:radial-gradient(620px circle at var(--mx,72%) var(--my,25%),rgba(157,170,198,.38),transparent 55%),linear-gradient(135deg,#0E1F4A 0%,#142A5E 45%,#2A68B3 125%);box-shadow:0 30px 70px rgba(20,42,94,.35)}
+.hero::before,.hero::after{background:rgba(157,170,198,.16)}
+.hero>.emb{position:absolute;right:3%;top:50%;width:min(44%,380px);transform:translate(calc(var(--px,0)*22px),calc(-50% + var(--py,0)*18px)) rotateY(calc(var(--px,0)*14deg)) rotateX(calc(var(--py,0)*-10deg));opacity:.3;z-index:0;animation:f3d 7s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));pointer-events:none}
+@keyframes f3d{50%{margin-top:-14px}}
+.hero h1{background:linear-gradient(90deg,#fff 20%,#BFD0F5 50%,#fff 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.rev{opacity:0;transform:translateY(46px) rotateX(10deg) scale(.97);transform-origin:50% 100%}.rev.in{opacity:1;transform:none}
+.steps div::before,.av{background:linear-gradient(145deg,#4B8EDB,#142A5E);color:#fff;box-shadow:0 4px 0 #0B1B3D}
+.stars{color:#F5B301}
+footer{background:linear-gradient(135deg,#0E1F4A,#142A5E 60%,#1F4E94)}
+@media(max-width:720px){.hero>.emb{width:60%;right:-10%;opacity:.18}}
+</style>
+</head>
+<body>
+<div id="sp"></div>
+<div id="splash"><div class="ring"><img class="logo big" src="logo_name.png" alt="Rech Save"></div></div>
+<header><div class="wrap"><a class="brand" href="#home"><img class="logo" src="logo_name.png" alt="Rech Save"></a><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><nav id="nav"></nav></div></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap fg"><div><span class="fbadge"><img class="logo" src="logo_full.png" alt="Rech Save"></span><p>Learn practical digital skills step by step, pass a live exam to get your certificate, and connect with clients who need your work.</p><p>Founder: <b style="color:#fff">Himanshu Vaishnav</b></p></div><div class="fl"><a href="#home">Home</a><a href="#packages">Packages</a><a href="#login">Log in</a><a class="btn" href="#signup">Start Learning</a><a href="#terms">Terms &amp; Conditions</a><a href="#privacy">Privacy Policy</a><a href="#refund">Refund Policy</a></div></div><div class="wrap fc">© <span id="fb2"></span>. All rights reserved.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const ready=!CFG.URL.startsWith("PASTE");
+const sb=ready?supabase.createClient(CFG.URL,CFG.KEY):null;
+const S={pk:[],me:null,tab:0,pick:0};
+const $=s=>document.querySelector(s),app=$("#app"),nav=$("#nav");
+const BRAND="Rech Save"; /* change the site name here later */
+document.title=BRAND;[["bn",BRAND],["fb",BRAND],["fb2",BRAND]].forEach(([i,t])=>{const e=document.getElementById(i);if(e)e.textContent=t});["mk","sm"].forEach(i=>{const e=document.getElementById(i);if(e)e.textContent=BRAND[0]});
+const SK=`<div class="sk" style="height:260px;margin-top:22px;border-radius:22px"></div><div class="grid" style="margin-top:30px">${"<div class='sk' style='height:170px'></div>".repeat(6)}</div>`;
+app.innerHTML=SK;
+addEventListener("scroll",()=>{const d=document.documentElement,sp=$("#sp");if(sp)sp.style.width=(d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight)*100)+"%"},{passive:true});
+$("#burger").onclick=()=>{const o=nav.classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)};
+nav.addEventListener("click",e=>{if(e.target.closest("a,button"))nav.classList.remove("open")});
+const esc=t=>{const d=document.createElement("div");d.textContent=t??"";return d.innerHTML};
+const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const MENU=["Dashboard","Courses","Skills","Live Exam","My Wallet","Client Chat","Reviews","My Team","QR & New ID"];
+const TERMS=["A 20% platform fee is deducted from every client payment, and the remaining 80% is credited to the student’s wallet.","Earnings are not guaranteed. They depend on your effort, your skill and on getting clients.","Once payment is made and the ID is created, no refund will be given under any circumstances.","Weekly withdrawal: a request made on Monday is paid by 10 am on Tuesday. Every withdrawal must be at least 20% of the wallet balance.","Urgent withdrawal fee: 2.5% for ₹1,000 to ₹5,000, 5% for ₹5,001 to ₹10,000, and 10% above ₹10,000.","Exam: 50 questions, 3 hours, 65% to pass. You get 2 chances to fail, then a re-exam after 7 days for a fee of 10% of the package price.","There are 3 chances for cheating. On the third catch the ID may be blocked, and an appeal route will be available.","The camera monitors you only during the exam. Your mobile number, email and earnings data will be kept secure.","Your earnings are shown on the homepage under your username, and reviews are visible to everyone.","Referral: the new student gets a discount and the referrer gets a one-time fixed reward. There is no share in later earnings.","Students pay for their own advertising. The platform provides no ad budget.","All client work and payments must go through the platform. Moving a client outside it, or sharing phone numbers or UPI IDs in chat, can lead to the ID being blocked."];
+const card=p=>`<div class="card"><h3>${esc(p.name)}</h3><div class="price">${p.price>0?inr(p.price):"Price coming soon"}</div><div>${esc(p.skills)}</div>${p.price>0?`<a class="btn" href="#signup" data-pick="${p.id}">Choose this package</a>`:`<span class="note">Opening soon</span>`}</div>`;
+const terms=inner=>{const h=`<h2>Terms &amp; Conditions</h2><ol class="terms">${TERMS.map(t=>`<li>${t}</li>`).join("")}</ol>`;return inner?`<div class="card">${h}</div>`:`<section>${h}</section>`};
+async function loadMe(){const{data:{session}}=await sb.auth.getSession();const user=session&&session.user;if(!user){S.me=null;return}const{data}=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();S.me=data}
+const HOW=`<section><h2>How it works</h2><div class="steps"><div><h3>Choose a package</h3><p>Pick the skills you want to learn.</p></div><div><h3>Learn step by step</h3><p>Videos unlock one after another.</p></div><div><h3>Pass the live exam</h3><p>Score 65% or more to get your certificate.</p></div><div><h3>Work with clients</h3><p>Clients reach you through your own chat link.</p></div></div></section>`;
+const FAQ=`<section><h2>Questions</h2><details><summary>What do I get after joining?</summary><p>Access to the skills in your package, a live exam, a certificate, and your own client chat link.</p></details><details><summary>Can I move to a bigger package later?</summary><p>Yes. You only pay the difference.</p></details><details><summary>How do I get clients?</summary><p>You run your own ads and use your chat link as the button. Getting clients depends on your effort.</p></details></section>`;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+async function home(){
+const[lb,rv]=await Promise.all([sb.rpc("leaderboard"),sb.from("reviews").select("username,stars,body").order("created_at",{ascending:false}).limit(6)]);
+const rows=(lb.data||[]).map(r=>`<tr><td>${esc(r.username)}</td><td>${inr(r.today)}</td><td>${inr(r.d7)}</td><td>${inr(r.d30)}</td><td>${inr(r.total)}</td></tr>`).join("");
+const board=rows?`<table><tr><th>Username</th><th>Today</th><th>7 days</th><th>30 days</th><th>All time</th></tr>${rows}</table>`:`<p class="note">No verified earnings yet. They will appear here, under usernames, as students start earning.</p>`;
+const revs=(rv.data||[]).map(r=>`<article><div style="display:flex;gap:10px;align-items:center"><div class="av">${esc(r.username[0]).toUpperCase()}</div><div><b>${esc(r.username)}</b><div class="stars">${"★".repeat(r.stars)}${"☆".repeat(5-r.stars)}</div></div></div><p>${esc(r.body)}</p></article>`).join("");
+return `<section class="hero"><img class="emb" src="logo.png" alt=""><div><h1>Learn a skill. Pass the exam. Work with clients.</h1><p class="lead">Learn from videos, pass a live exam to earn your certificate, then take on client work through the platform chat. Your earnings come only from your own work.</p><a class="btn" href="#signup">Create your ID</a> <a class="btn alt" href="#packages">See packages</a></div><div class="board"><h3>Live earnings (by username)</h3>${board}</div></section><section><h2>Meet the founder</h2><div class="founder"><img src="founder.jpg" onerror="this.onerror=null;this.src='founder.jpeg'" alt="Himanshu, founder of Skill Platform" width="180" height="180"><div><h3>Himanshu</h3><p class="note" style="margin:0 0 8px">Founder, Skill Platform</p><p>More about the founder will be added here.</p></div></div><h3 style="margin:22px 0 4px">Co-Founders</h3><div class="team"><div class="member"><img src="cofounder1.jpg" alt="Ramesh Meghwanshi, co-founder" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:12px"><h3>Ramesh Meghwanshi</h3><p class="note">Co-Founder</p></div><div class="member"><div class="ph"></div><h3>Co-Founder</h3><p class="note">To be added</p></div></div><h3 style="margin:22px 0 4px">Team</h3><div class="team">${"<div class='member'><div class='ph'></div><h3>Team member</h3><p class='note'>To be added</p></div>".repeat(4)}</div></section><section><h2>8 packages</h2><div class="grid">${S.pk.map(card).join("")}</div></section>${HOW}${revs?`<section><h2>Student reviews</h2><div class="rv">${revs}</div></section>`:""}${FAQ}`}
+const packages=()=>`<section><h2>Packages and fees</h2><p class="lead">To move to a bigger package later, you only pay the difference.</p><div class="grid">${S.pk.map(card).join("")}</div></section>`;
+const signup=()=>`<section><h2>Create your ID</h2><form id="f"><label>Username (shown on the website)<input id="u" required minlength="3" maxlength="30" autocomplete="off"></label><label>Mobile number<input id="m" type="tel" inputmode="numeric" pattern="[0-9]{10}" required placeholder="10 digits"></label><label>Email<input id="e" type="email" required></label><label>Package<select id="p" required${S.lock?" disabled":""}>${S.pk.filter(p=>p.price>0&&(!S.lock||p.id==S.lock.pkg)).map(p=>`<option value="${p.id}"${p.id==S.pick?" selected":""}>${esc(p.name)} – ${inr(p.price)}</option>`).join("")}</select></label><label>Referral code${S.lock?"":" (optional)"}<input id="r" autocomplete="off"${S.lock?` value="${esc(S.lock.ref)}" readonly`:""}></label><div id="amt" aria-live="polite"></div><label class="chk"><input type="checkbox" id="c"><span>I have read all the <a href="#terms" target="_blank">terms and conditions</a> and I agree.</span></label><div id="err" class="err" role="alert"></div><button class="btn" id="go" disabled>Create ID</button></form></section>`;
+async function amt(){const p=S.pk.find(x=>x.id==$("#p").value),r=$("#r").value.trim();let d=0;if(r){const{data}=await sb.rpc("check_referral",{c:r});d=data||0}
+$("#amt").innerHTML=r&&!d?`<span class="err">This referral code is not valid.</span> Amount due: <b>${inr(p.price)}</b>`:d?`Package ${inr(p.price)} − ${d}% discount = <b>${inr(Math.round(p.price*(100-d)/100))}</b>`:`Amount due: <b>${inr(p.price)}</b>`}
+function bindSignup(){["p","r"].forEach(i=>$("#"+i).addEventListener("change",amt));amt();$("#c").addEventListener("change",e=>$("#go").disabled=!e.target.checked);
+$("#f").addEventListener("submit",async ev=>{ev.preventDefault();const d={u:$("#u").value.trim(),m:$("#m").value,e:$("#e").value.trim(),p:+$("#p").value,r:$("#r").value.trim()};$("#go").disabled=true;
+
+const{error}=await sb.auth.signInWithOtp({email:d.e,options:{shouldCreateUser:true,data:{username:d.u,mobile:d.m,package_id:d.p,referral_used:d.r}}});
+if(error){$("#err").textContent=/Database error/i.test(error.message)?"This email or mobile number may already have an ID. Please log in.":error.message;$("#go").disabled=false;return}otp(d.e)})}
+const login=()=>`<section><h2>Log in</h2><form id="lf"><label>Email<input id="le" type="email" required></label><div id="lerr" class="err" role="alert"></div><button class="btn">Send code</button></form><p class="note">New here? <a href="#signup">Create your ID</a></p></section>`;
+function bindLogin(){$("#lf").addEventListener("submit",async ev=>{ev.preventDefault();const e=$("#le").value.trim();const{error}=await sb.auth.signInWithOtp({email:e,options:{shouldCreateUser:false}});if(error){$("#lerr").innerHTML=`No ID found for this email, or the code could not be sent. <a href="#signup">Create your ID</a>.`;return}otp(e)})}
+function otp(email){app.innerHTML=`<section><h2>Check your email</h2><form id="of"><p>We sent a code to <b>${esc(email)}</b>. Please enter your code.</p><label>Your code<input id="oc" inputmode="numeric" maxlength="10" required autocomplete="one-time-code"></label><div id="oerr" class="err" role="alert"></div><button class="btn">Verify</button></form></section>`;
+$("#of").addEventListener("submit",async ev=>{ev.preventDefault();const{error}=await sb.auth.verifyOtp({email,token:$("#oc").value.trim(),type:"email"});if(error){$("#oerr").textContent="That code is not correct or has expired.";return}
+await loadMe();const fresh=S.me&&Date.now()-new Date(S.me.created_at)<600000;S.tab=0;location.hash="dashboard";if(fresh&&S.me.member_no<=50)setTimeout(popup,400)})}
+function popup(){const m=document.createElement("div");m.className="modal";m.innerHTML=`<div role="dialog" aria-modal="true"><h2>Congratulations!</h2><p>You are among our first 50 members. You may get a small referral code that gives 50% off. To ask, contact us on <b>${esc(CFG.PHONE)}</b>.</p><button class="btn">Close</button></div>`;m.querySelector("button").onclick=()=>m.remove();document.body.appendChild(m)}
+async function dash(){const u=S.me;if(!u)return `<section><h2>Please log in</h2><a class="btn" href="#login">Log in</a></section>`;
+const side=MENU.map((m,i)=>`<button data-tab="${i}"${S.tab===i?' aria-current="true"':""}>${m}</button>`).join("")+`<div class="gap"></div><button data-tab="99"${S.tab===99?' aria-current="true"':""}>Terms &amp; Conditions</button>`;let body;
+if(S.tab===0){await sb.rpc("release_my_commissions");const{data:er}=await sb.from("earnings").select("amount,created_at").eq("user_id",u.id);const sum=f=>(er||[]).filter(f).reduce((a,e)=>a+e.amount,0),day=new Date().setHours(0,0,0,0);
+const paid=u.payment_status==="paid";const{data:pc}=await sb.from("commissions").select("commission").eq("status","pending");const pn=pc&&pc.length?`<p class="note">Referral commission waiting: ${inr(pc.reduce((a,c)=>a+Number(c.commission),0))} (credited after 1 hour)</p>`:"";
+const profView=`<div class="card" style="flex-direction:row;align-items:center;gap:14px"><div class="av" style="width:56px;height:56px;font-size:22px">${esc(u.username[0]).toUpperCase()}</div><div><h3>${esc(u.username)} ${u.is_admin?'<span class="pill">Owner</span>':""}</h3><div>Mobile: ${esc(u.mobile)} · Email: ${esc(u.email)}</div><div class="note">Only you can see this information. Mobile and email cannot be changed.</div><div>${u.address?esc(u.address):'<span class="note">No address added yet.</span>'}</div><div>Referral code: <b>${esc(u.my_code)}</b></div><div>Your client chat link: <b>${esc(location.origin+location.pathname)}#chat/${esc(u.my_code)}</b></div><button class="btn alt" id="pedit" style="margin-top:8px">Edit profile</button></div></div>`;
+const profEdit=`<div class="card"><h3>Edit profile</h3><form id="pf"><label>Nickname<input id="pu" value="${esc(u.username)}" minlength="3" maxlength="30" required></label><label>Address (for rewards and trips)<textarea id="pa" rows="3">${esc(u.address||"")}</textarea></label><div id="perr" class="err" role="alert"></div><button class="btn">Save</button> <button type="button" class="btn alt" id="pcancel">Cancel</button></form></div>`;
+body=`${paid?"":`<div class="banner"><b>Payment pending.</b> Fee due: ${inr(u.fee_due)}. Your package unlocks once your payment is confirmed.${u.fee_due>0?`<div style="margin-top:10px"><button class="btn" id="paynow">Pay ${inr(u.fee_due)} now</button></div>`:""}</div>`}${S.profEdit?profEdit:profView}<div class="boxes"><div><b data-n="${sum(e=>new Date(e.created_at)>=day)}">₹0</b><span>Today’s earnings</span></div><div><b data-n="${sum(e=>Date.now()-new Date(e.created_at)<6048e5)}">₹0</b><span>Last 7 days</span></div><div><b data-n="${sum(e=>Date.now()-new Date(e.created_at)<2592e6)}">₹0</b><span>Last 30 days</span></div><div><b data-n="${sum(()=>true)}">₹0</b><span>All-time earnings</span></div></div>${pn}<h2>My package</h2><div class="grid">${S.pk.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><span class="pill">${paid&&p.id<=u.package_id?"Unlocked":"Locked"}</span></div>`).join("")}</div>`}
+else if(S.tab===8)body=qrPage(u);else if(S.tab===7)body=await teamPage();else if(S.tab===2)body=await skillsPage(u);else if(S.tab===4)body=await walletPage();else if(S.tab===5)body=await chatInbox(u);else if(S.tab===99)body=terms(true);else body=`<div class="card"><h2>${MENU[S.tab]}</h2><p>This section will be built in the next phase.</p></div>`;
+return `<div class="app"><aside class="side">${side}</aside><div>${body}</div></div>`}
+async function clientChat(code){const has=localStorage.getItem("ct_"+code);return `<section><h2>Chat with the student</h2><div id="cm" class="card">Loading…</div><form id="cf" style="margin-top:14px">${has?"":'<label>Your name<input id="cn" required maxlength="40"></label>'}<label>Message<input id="cmsg" required maxlength="500"></label><div id="cerr" class="err" role="alert"></div><button class="btn">Send</button></form></section>`}
+function bindClient(code){const key="ct_"+code;
+const show=async()=>{const t=localStorage.getItem(key);if(!t){$("#cm").textContent="Say hello to start the chat.";return}const{data}=await sb.rpc("chat_get",{t});$("#cm").innerHTML=(data||[]).map(m=>`<p><b>${m.sender=="client"?"You":"Student"}:</b> ${esc(m.body)}</p>`).join("")||"No messages yet."};
+show();S.poll=setInterval(show,5000);
+$("#cf").addEventListener("submit",async ev=>{ev.preventDefault();const m=$("#cmsg").value.trim();let t=localStorage.getItem(key),r;
+if(!t){r=await sb.rpc("chat_start",{c:code,n:$("#cn").value.trim(),m});if(!r.error){localStorage.setItem(key,r.data);render()}}
+else r=await sb.rpc("chat_post",{t,m});
+if(r.error){$("#cerr").textContent=r.error.message;return}$("#cmsg").value="";show()})}
+async function chatInbox(u){
+const{data:th}=await sb.from("chat_threads").select("id,client_name,reported,created_at").eq("student_id",u.id).order("created_at",{ascending:false});
+if(!th||!th.length)return `<div class="card"><h2>Client Chat</h2><p>No client messages yet. Put your client chat link (shown on the Dashboard) as the button link in your ads.</p></div>`;
+if(!th.find(t=>t.id==S.th))S.th=th[0].id;const cur=th.find(t=>t.id==S.th);
+const{data:ms}=await sb.from("chat_messages").select("sender,body").eq("thread_id",S.th).order("created_at");
+return `<div class="card"><h2>Client Chat</h2><div>${th.map(t=>`<button class="btn alt" data-th="${t.id}">${esc(t.client_name)}</button>`).join(" ")}</div>${(ms||[]).map(m=>`<p><b>${m.sender=="client"?esc(cur.client_name):"You"}:</b> ${esc(m.body)}</p>`).join("")}<form id="rf"><input id="rm" required maxlength="500" placeholder="Reply"><div id="rerr" class="err" role="alert"></div><button class="btn">Send</button> <button type="button" class="btn alt" id="rep">Report this chat</button></form></div>`}
+let ytReady;const loadYT=()=>ytReady||(ytReady=new Promise(r=>{if(window.YT&&YT.Player)return r();const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";document.head.appendChild(t);window.onYouTubeIframeAPIReady=r}));
+async function play(v){await loadYT();const pl=$("#pl");pl.style.display="block";pl.innerHTML='<div id="yt"></div>';pl.scrollIntoView({behavior:"smooth",block:"center"});
+new YT.Player("yt",{videoId:v.yt_id,host:"https://www.youtube-nocookie.com",playerVars:{rel:0,modestbranding:1,disablekb:1,iv_load_policy:3,playsinline:1},events:{onStateChange:async e=>{if(e.data===0){await sb.rpc("mark_done",{v:v.id});render()}}}})}
+async function skillsPage(u){
+if(!u.is_admin&&u.payment_status!=="paid")return `<div class="card"><h2>Skills</h2><p>Your package unlocks once your payment is confirmed.</p></div>`;
+const[a,b]=await Promise.all([sb.from("videos").select("id,package_id,skill,position,title,yt_id").order("package_id").order("position"),sb.from("video_progress").select("video_id")]);
+const vs=a.data||[];if(!vs.length)return `<div class="card"><h2>Skills</h2><p>Videos for your package will appear here soon.</p></div>`;
+const done=new Set((b.data||[]).map(x=>x.video_id));S.vs={};let prev=true,pk=0,skill="";
+const rows=vs.map(v=>{S.vs[v.id]=v;if(v.package_id!==pk){pk=v.package_id;prev=true}const ok=u.is_admin||prev;prev=done.has(v.id);
+const head=v.skill!==skill?(skill=v.skill,`<h3 style="margin-top:14px">${esc(v.skill)}</h3>`):"";
+return head+`<div class="vi"><span>${done.has(v.id)?"✓ ":""}${esc(v.title)}</span>${ok?`<button class="btn alt" data-v="${v.id}">${done.has(v.id)?"Watch again":"Watch"}</button>`:'<span class="pill">Locked</span>'}</div>`}).join("");
+return `<div class="card"><h2>Skills</h2><div class="pw" id="pl" style="display:none"></div>${rows}</div>`}
+function fx(){
+if(!matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+app.querySelectorAll(".card,.member,.steps div,.founder").forEach(el=>{if(el.closest(".app")||el.querySelector("input,select,textarea,iframe"))return;
+el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transition="transform .08s";el.style.transform=`perspective(900px) rotateX(${-y*9}deg) rotateY(${x*11}deg) translateZ(6px)`});
+el.addEventListener("mouseleave",()=>{el.style.transition="transform .5s";el.style.transform=""})});
+const h=app.querySelector(".hero");if(h)h.addEventListener("mousemove",e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;h.style.setProperty("--mx",x*100+"%");h.style.setProperty("--my",y*100+"%");h.style.setProperty("--px",(x-.5)*2);h.style.setProperty("--py",(y-.5)*2)})}
+function joinPage(h){const[,pk,ref]=h.split("/");S.lock={pkg:+pk,ref:decodeURIComponent(ref||"")};S.pick=+pk;return signup()}
+async function walletPage(){
+sb.rpc("release_stale_withdrawals");
+const{data:w}=await sb.rpc("my_wallet");const info=(w&&w[0])||{};
+const{data:hist}=await sb.from("withdrawals").select("*").order("requested_at",{ascending:false});
+const bankForm=`<form id="bf"><label>Bank name<input id="bn" required></label><label>IFSC code<input id="ifsc" required style="text-transform:uppercase"></label><label>Account number<input id="an" type="password" required inputmode="numeric"></label><label>Re-enter account number<input id="an2" required inputmode="numeric"></label><label>Branch address<input id="ba" required></label><label>UPI ID (optional)<input id="upi"></label><div id="berr" class="err" role="alert"></div><button class="btn">Save details</button></form>`;
+const bankSummary=`<div class="card"><h3>Bank &amp; UPI details</h3><div>${esc(info.bank_name)} · IFSC ${esc(info.ifsc)}</div><div>Account ending •••• ${esc(info.acct_last4)}</div><div>${esc(info.branch_address)}</div>${info.upi_id?`<div>UPI: ${esc(info.upi_id)}</div>`:""}<button class="btn alt" id="bedit" style="margin-top:10px">Edit details</button></div>`;
+const feeNote=Number(info.fee_percent)===0?"Today is Monday — withdrawals are free.":`Today's withdrawal fee is ${info.fee_percent}%.`;
+const histRows=(hist||[]).map(h=>`<tr><td>${new Date(h.requested_at).toLocaleDateString()}</td><td>${inr(h.amount)}</td><td>${h.fee_percent}%</td><td>${inr(h.net_amount)}</td><td>${h.status}</td></tr>`).join("");
+const histBox=hist&&hist.length?`<div class="card" style="margin-top:14px"><h3>Withdrawal history</h3><div class="board" style="overflow-x:auto"><table><tr><th>Date</th><th>Amount</th><th>Fee</th><th>You get</th><th>Status</th></tr>${histRows}</table></div></div>`:"";
+return `<div class="card"><h2>My Wallet</h2><div class="boxes"><div><b>${inr(info.balance||0)}</b><span>Available balance</span></div></div><p class="note">${feeNote} Free every Monday, 5% fee any other day. You can withdraw any amount, any time.</p>${info.bank_ready?`<form id="wf" style="margin-top:10px"><label>Amount to withdraw<input id="wa" type="number" min="1" required></label><div id="wq" class="note"></div><div id="werr" class="err" role="alert"></div><button class="btn">Request withdrawal</button></form>`:'<p class="note">Add your bank or UPI details below before you can withdraw.</p>'}</div><div class="card" style="margin-top:14px">${info.bank_ready&&!S.bankEdit?bankSummary:`<h3>Account verification</h3>${bankForm}`}</div>${histBox}`}
+function bindWallet(){
+const wf=$("#wf");if(wf){const wa=$("#wa");wa.addEventListener("input",async()=>{const v=+wa.value;if(!v){$("#wq").textContent="";return}const{data}=await sb.rpc("withdrawal_quote",{amount:v});const q=data&&data[0];if(q)$("#wq").textContent=q.fee_amount>0?`Fee ${inr(q.fee_amount)} (${q.fee_percent}%) — you receive ${inr(q.net_amount)}.`:`No fee today — you receive ${inr(q.net_amount)}.`});
+wf.addEventListener("submit",async ev=>{ev.preventDefault();const{error}=await sb.rpc("request_withdrawal",{amount:+wa.value});if(error){$("#werr").textContent=error.message;return}render()})}
+const bedit=$("#bedit");if(bedit)bedit.onclick=()=>{S.bankEdit=true;render()};
+const bf=$("#bf");if(bf)bf.addEventListener("submit",async ev=>{ev.preventDefault();const an=$("#an").value.trim(),an2=$("#an2").value.trim();
+const{error}=await sb.rpc("save_bank_details",{bank_name:$("#bn").value.trim(),ifsc:$("#ifsc").value.trim(),account_number:an,confirm_account_number:an2,branch_address:$("#ba").value.trim(),upi_id:$("#upi").value.trim()});
+if(error){$("#berr").textContent=error.message;return}S.bankEdit=false;render()})}
+async function payNow(){
+const b=$("#paynow");b.disabled=true;const label=b.textContent;b.textContent="Please wait…";
+const reset=()=>{b.disabled=false;b.textContent=label};
+const{data,error}=await sb.functions.invoke("create-order");
+if(error||!data||data.error){alert((data&&data.error)||"Could not start the payment. Please try again.");reset();return}
+try{await new Promise((ok,no)=>{if(window.Razorpay)return ok();const t=document.createElement("script");t.src="https://checkout.razorpay.com/v1/checkout.js";t.onload=ok;t.onerror=no;document.head.appendChild(t)})}catch(e){alert("Could not load the payment window. Check your internet and try again.");reset();return}
+new Razorpay({key:data.key_id,amount:data.amount,currency:"INR",name:BRAND,order_id:data.order_id,prefill:{email:S.me.email,contact:S.me.mobile},theme:{color:"#142A5E"},
+handler:async()=>{b.textContent="Confirming your payment…";for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,2000));await loadMe();if(S.me&&S.me.payment_status==="paid"){render();return}}alert("Payment received. Your package will unlock within a minute. Please refresh the page.")},
+modal:{ondismiss:reset}}).open()}
+const LEGAL={
+privacy:["Privacy Policy",["We collect the details you give us: nickname, mobile number, email, address, and bank or UPI details if you choose to withdraw money. We also record your learning progress, earnings, chats with clients and payments.","We use them only to run your account: sending login codes, unlocking your package, paying your earnings and commission, and delivering rewards.","Your bank account number is stored in encrypted form and is never shown on the website. Only the owner can read it, and only when sending you a payment.","Payments are handled by our payment gateway (Razorpay). We do not see or store your card, UPI PIN or net-banking details.","Your nickname and earnings can appear on the home page under your username. Your mobile, email, address and bank details are private.","We do not sell your data. We share it only when the law requires it or when needed to complete a payment.","Our data is kept with our cloud provider (Supabase). You can ask us to correct or delete your account details by contacting us."]],
+refund:["Refund Policy",["Once a payment is made and the ID is created, the package fee is not refundable.","The only exception: if you ask for a refund within 1 hour of your payment, it can be considered. Send the request to our support email given below within that hour.","Approved refunds go back to the original payment method after the request is processed.","Commission and earnings linked to a refunded payment are cancelled."]]};
+function legal(k){const[t,li]=LEGAL[k];const em=(typeof CFG!=="undefined"&&CFG.SUPPORT_EMAIL)?CFG.SUPPORT_EMAIL:"(support email will be added here)";
+return `<section><h2>${t}</h2><ol class="terms">${li.map(x=>`<li>${x}</li>`).join("")}</ol><p class="note">Support: ${esc(em)}</p></section>`}
+function bindProfileEdit(){
+const pn=$("#paynow");if(pn)pn.onclick=payNow;
+const pe=$("#pedit");if(pe)pe.onclick=()=>{S.profEdit=true;render()};
+const pc=$("#pcancel");if(pc)pc.onclick=()=>{S.profEdit=false;render()};
+const pf=$("#pf");if(pf)pf.addEventListener("submit",async ev=>{ev.preventDefault();const{error}=await sb.rpc("update_profile",{new_username:$("#pu").value.trim(),new_address:$("#pa").value.trim()});if(error){$("#perr").textContent=error.message;return}await loadMe();S.profEdit=false;render()})}
+async function teamPage(){
+const{data}=await sb.rpc("my_team");
+if(!data||!data.length)return `<div class="card"><h2>My Team</h2><p>No one has joined with your referral code yet. Share your code or link to start building your team.</p></div>`;
+const rows=data.map(t=>`<tr><td>${esc(t.username)}</td><td>${esc(t.mobile)}</td><td>${esc(t.email)}</td><td>${esc(t.my_code)}</td><td>${esc(t.package_name)}</td><td>${inr(t.total_earnings)}</td><td>${new Date(t.joined_at).toLocaleDateString()}</td><td>${t.active_last_30d?"Active":"Inactive"}</td></tr>`).join("");
+return `<div class="card"><h2>My Team</h2><p class="note">${data.length} member${data.length>1?"s":""} joined with your referral code.</p><div class="board" style="overflow-x:auto;margin-top:10px"><table><tr><th>Name</th><th>Mobile</th><th>Email</th><th>Code</th><th>Package</th><th>Earnings</th><th>Joined</th><th>Status</th></tr>${rows}</table></div></div>`}
+function qrPage(u){const o=S.pk.filter(p=>p.price>0).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("");
+return `<div class="card"><h2>Your payment QR</h2><p>Your own QR for client payments will appear here once online payments are connected. Money paid on it goes to your wallet after the platform fee.</p></div><div class="card" style="margin-top:14px"><h2>Create a new ID link</h2><p>Pick a package and make a link. The person who opens it gets that package selected and your referral code filled in, both locked. They add their own name, mobile and email.</p><label>Package<select id="lp">${o}</select></label><button class="btn" id="lg" style="margin-top:10px">Generate link</button><div id="lo" style="margin-top:10px"></div></div>`}
+async function render(){
+if(!ready){app.innerHTML=`<section><h2>Setup needed</h2><p>Open index.html and paste your Supabase project URL, anon public key and phone number at the top of the script.</p></section>`;return}
+clearInterval(S.poll);const h=location.hash.slice(1)||"home";if(!h.startsWith("join/"))S.lock=null;if(h=="home"&&S.shown)app.innerHTML=SK;const dtabs=(h=="dashboard"&&S.me)?`<div class="dnav">${MENU.map((m,i)=>`<button data-dtab="${i}"${S.tab===i?' aria-current="true"':""}>${m}</button>`).join("")}<button data-dtab="99"${S.tab===99?' aria-current="true"':""}>Terms &amp; Conditions</button></div>`:"";
+nav.innerHTML=`<a href="#home">Home</a><a href="#packages">Packages</a>`+(S.me?`<a href="#dashboard">My dashboard</a>`+dtabs+`<button id="out">Log out</button>`:`<a href="#login">Log in</a><a class="cta" href="#signup">Start Learning</a>`);
+app.innerHTML=h=="packages"?packages():h=="signup"?signup():h=="login"?login():h.startsWith("chat/")?await clientChat(h.slice(5)):h.startsWith("join/")?joinPage(h):h=="terms"?terms(false):h=="privacy"?legal("privacy"):h=="refund"?legal("refund"):h=="dashboard"?await dash():await home();window.scrollTo(0,0);app.querySelectorAll("section,.card,.member,.rv article,details").forEach(el=>{el.classList.add("rev");io.observe(el)});
+app.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n,t0=performance.now(),D=matchMedia("(prefers-reduced-motion:reduce)").matches?1:1300;const tick=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=inr(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+if(h=="signup"||h.startsWith("join/"))bindSignup();if(h=="login")bindLogin();if(h.startsWith("chat/"))bindClient(h.slice(5));
+if(h=="dashboard"){app.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=+b.dataset.tab;render()});nav.querySelectorAll("[data-dtab]").forEach(b=>b.onclick=()=>{S.tab=+b.dataset.dtab;nav.classList.remove("open");render()});if(S.tab===4)bindWallet();if(S.tab===0)bindProfileEdit()}
+app.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{S.th=b.dataset.th;render()});
+const rf=$("#rf");if(rf){rf.onsubmit=async ev=>{ev.preventDefault();const r=await sb.rpc("chat_reply",{th:S.th,m:$("#rm").value.trim()});if(r.error){$("#rerr").textContent=r.error.message;return}render()};$("#rep").onclick=async()=>{await sb.rpc("chat_report",{th:S.th});alert("Reported. Thank you.")}}
+const lg=$("#lg");if(lg)lg.onclick=()=>{const link=location.origin+location.pathname+"#join/"+$("#lp").value+"/"+encodeURIComponent(S.me.my_code);$("#lo").innerHTML=`<input readonly value="${esc(link)}" id="ll" style="width:100%"><button class="btn alt" id="lc" style="margin-top:8px">Copy link</button>`;$("#lc").onclick=async()=>{try{await navigator.clipboard.writeText(link);$("#lc").textContent="Copied"}catch(e){$("#ll").select()}}};
+app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>play(S.vs[b.dataset.v]));
+app.querySelectorAll("[data-pick]").forEach(a=>a.onclick=()=>S.pick=+a.dataset.pick);
+const o=$("#out");if(o)o.onclick=async()=>{await sb.auth.signOut();S.me=null;location.hash="home";render()}}
+try{const c=JSON.parse(localStorage.getItem("pk2")||"null");if(c)S.pk=c}catch(e){}
+(async()=>{try{if(ready){
+const fresh=sb.from("packages").select("*").eq("active",true).order("id").then(r=>{if(r.data&&r.data.length){S.pk=r.data;try{localStorage.setItem("pk2",JSON.stringify(r.data))}catch(e){}}});
+const me=loadMe();if(!S.pk.length)await fresh;await me}
+await render()}finally{S.shown=true;document.body.classList.add("ready");$("#splash").classList.add("off")}})();
+window.addEventListener("hashchange",render);
+</script>
+</body>
+</html>
